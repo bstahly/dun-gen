@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<!-- jquery -->
+		<script src="includes/jquery/jquery-2.2.4.min.js"></script>
+
+		<!-- Pure forms/grids -->
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="http://yui.yahooapis.com/pure/0.6.0/pure-min.css">
+		<!--[if lte IE 8]>
+		<link rel="stylesheet" href="http://yui.yahooapis.com/pure/0.6.0/grids-responsive-old-ie-min.css">
+		<![endif]-->
+		<!--[if gt IE 8]><!-->
+		<link rel="stylesheet" href="http://yui.yahooapis.com/pure/0.6.0/grids-responsive-min.css">
+		<!--<![endif]-->
+
+		<!-- jqueryUI -->
+		<script src="includes/jquery-ui/jquery-ui.min.js"></script>
+		<link rel="stylesheet" href="includes/jquery-ui/jquery-ui.min.css">
+
+		<!-- Phaser -->
+		<script src="includes/phaser/phaser.min.js"></script>
+        <script type="text/javascript" src="scripts/Boot.js"></script>
+		<script type="text/javascript" src="scripts/Preload.js"></script>
+		<script type="text/javascript" src="scripts/Play.js"></script>
+
+        <script type="text/javascript" src="scripts/dunGen/dungeon.js"></script>
+        <script type="text/javascript" src="scripts/dunGen/const.js"></script>
+
+		<script type="text/javascript" src="scripts/ui/constants.js"></script>
+		<script type="text/javascript" src="scripts/ui/gridCreator.js"></script>
+		<script type="text/javascript" src="scripts/ui/ui.js"></script>
+		<script type="text/javascript" src="scripts/ui/modals.js"></script>
+
+		<style>
+		  body {
+		    padding: 0px;
+		    margin: 0px;
+		  }
+		  h1 { font-size: 1.2em; margin: .6em 0; }
+		  .ui-dialog .ui-state-error { padding: .3em; }
+		</style>
+	</head>
+
+	<body style="padding:0px;">
+		<!-- include the main game file -->
+		<script src="scripts/main.js"></script>
+
+		<script>
+			$(function() {
+				$( "#accordion" ).accordion({
+					collapsible: true,
+					active : 'none'
+				});
+			});
+
+            function generateDungeon() {
+                if (!MapEditor || MapEditor.game.state.current != "Play"){
+                    console.log("done fucked up");
+                    return;
+                }
+
+				$("#btn_generate").prop("disabled",true);
+
+                var playState = MapEditor.game.state.getCurrentState();
+                var dungeonConfig = getDungeonConfig();
+                var dungeon = new Dungeon();
+                dungeon.generate(dungeonConfig);
+                playState.generateDungeonMap(dungeon);
+            }
+		</script>
+
+		<div style="width:1024px; margin:0px auto;">
+			<!--<div style="background:#000; color:#fff; height:100px;">Stuff above</div>-->
+			<div id="accordion">
+				<h3>Generate</h3>
+				<div id="acc_generate">
+					<form class="pure-form pure-form-aligned">
+						<div class="pure-g">
+							<div class="pure-u-1 pure-u-md-1-2">
+								<div class="pure-control-group">
+									<label for="sel_level">Dungeon Level:</label>
+									<select id="sel_level" name="level" class="num">
+										<option value="1" selected="selected">1</option>
+										<option value="2">2</option>
+										<option value="3">3</option>
+										<option value="4">4</option>
+										<option value="5">5</option>
+										<option value="6">6</option>
+										<option value="7">7</option>
+										<option value="8">8</option>
+										<option value="9">9</option>
+										<option value="10">10</option>
+										<option value="11">11</option>
+										<option value="12">12</option>
+										<option value="13">13</option>
+										<option value="14">14</option>
+										<option value="15">15</option>
+										<option value="16">16</option>
+										<option value="17">17</option>
+										<option value="18">18</option>
+										<option value="19">19</option>
+										<option value="20">20</option>
+									</select>
+								</div>
+								<div class="pure-control-group">
+									<label for="sel_dungeon_layout">Dungeon Layout:</label>
+									<select id="sel_dungeon_layout" name="dungeon_layout">
+										<option value="square">Square</option>
+										<option value="rectangle" selected="selected">Rectangle</option>
+										<option value="box">Box</option>
+										<option value="cross">Cross</option>
+										<option value="dagger">Dagger</option>
+										<option value="saltire">Saltire</option>
+										<option value="keep">Keep</option>
+										<option value="hexagon">Hexagon</option>
+										<option value="round">Round</option>
+										<option value="cavernous">Cavernous</option>
+									</select>
+								</div>
+								<!--<div class="pure-control-group">
+									<label for="sel_dungeon_size">Dungeon Size:</label>
+									<select id="sel_dungeon_size" name="dungeon_size">
+										<option value="fine">Fine</option>
+										<option value="diminiutive">Diminiutive</option>
+										<option value="tiny">Tiny</option>
+										<option value="small">Small</option>
+										<option value="medium" selected="selected">Medium</option>
+										<option value="large">Large</option>
+										<option value="huge">Huge</option>
+										<option value="gargantuan">Gargantuan</option>
+									</select>
+								</div>-->
+								<!--<div class="pure-control-group">
+									<label for="sel_peripheral_egress">Peripheral Egress?</label>
+									<select id="sel_peripheral_egress" name="peripheral_egress">
+										<option value="no">No</option>
+										<option value="yes">Yes</option>
+										<option value="many">Many</option>
+										<option value="tiling">Tiling</option>
+									</select>
+								</div>-->
+								<div class="pure-control-group">
+									<label for="sel_add_stairs">Stairs?</label>
+									<select id="sel_add_stairs" name="add_stairs">
+										<option value="no">No</option>
+										<option value="yes" selected="selected">Yes</option>
+										<option value="many">Many</option>
+									</select>
+								</div>
+								<div class="pure-control-group">
+									<label for="sel_room_layout">Room Layout:</label>
+									<select id="sel_room_layout" name="room_layout">
+										<option value="sparse">Sparse</option>
+										<option value="scattered" selected="selected">Scattered</option>
+										<option value="dense">Dense</option>
+										<!--<option value="symmetric">Symmetric</option>
+										<option value="complex">Complex</option>-->
+									</select>
+								</div>
+							</div>
+							<div class="pure-u-1 pure-u-md-1-2">
+								<div class="pure-control-group">
+									<label for="sel_room_size">Room Size:</label>
+									<select id="sel_room_size" name="room_size">
+										<option value="small">Small</option>
+										<option value="medium" selected="selected">Medium</option>
+										<option value="large">Large</option>
+										<option value="huge">Huge</option>
+										<option value="gargantuan">Gargantuan</option>
+										<option value="colossal">Colossal</option>
+									</select>
+								</div>
+								<div class="pure-control-group">
+									<label for="sel_door_set">Doors:</label>
+									<select id="sel_door_set" name="door_set">
+										<option value="none">None</option>
+										<option value="basic">Basic</option>
+										<option value="secure">Secure</option>
+										<option value="standard" selected="selected">Standard</option>
+										<option value="deathtrap">Deathtrap</option>
+									</select>
+								</div>
+								<div class="pure-control-group">
+									<label for="sel_corridor_layout">Corridors:</label>
+									<select id="sel_corridor_layout" name="corridor_layout">
+										<option value="labyrinth">Labyrinth</option>
+										<option value="errant">Errant</option>
+										<option value="straight" selected="selected">Straight</option>
+									</select>
+								</div>
+								<div class="pure-control-group">
+									<label for="sel_remove_deadends">Remove Deadends?</label>
+									<select id="sel_remove_deadends" name="remove_deadends">
+                                        <option value="all" selected="selected">All</option>
+										<option value="none">None</option>
+										<option value="some">Some</option>
+									</select>
+								</div>
+							</div>
+							<button id="btn_generate" class="pure-button" type="button" onclick="generateDungeon();">Generate</button>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div id="gameContainer" style="background:#000; display:block;"></div>
+			<!--<div style="background:#000; color:#fff; height:100px;">Stuff below</div>-->
+		</div>
+	</body>
+</html>
